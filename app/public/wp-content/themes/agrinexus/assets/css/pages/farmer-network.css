@@ -1,0 +1,212 @@
+/* ==========================================================================
+   FARMER NETWORK — page-specific composition
+   Loaded only on the Farmer Network page. Shared tokens, type, buttons and
+   the numbered step list remain in style.css, base.css and components.css.
+   ========================================================================== */
+
+.agx-network-media {
+	margin: 0 0 var(--agx-space-9);
+}
+
+.agx-network-media img {
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+	border-radius: var(--agx-radius-lg);
+}
+
+.agx-network-intro > .wp-block-group__inner-container > p {
+	max-width: 70ch;
+}
+
+/* ---- Reach: network vs assignment capability --------------------------- */
+
+.wp-block-group.agx-reach {
+	margin-top: var(--agx-space-9);
+}
+
+.wp-block-group.agx-reach-grid > .wp-block-group__inner-container {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--agx-space-5);
+	margin-top: var(--agx-space-6);
+}
+
+.wp-block-group.agx-reach-card {
+	margin-block: 0;
+	padding: clamp(1.5rem, 1rem + 2.5vw, 2.75rem);
+	border-radius: var(--agx-radius-lg);
+}
+
+.wp-block-group.agx-reach-card--network {
+	background: linear-gradient(150deg, var(--agx-forest), var(--agx-forest-deep));
+	color: var(--agx-white);
+}
+
+.wp-block-group.agx-reach-card--capability {
+	background: var(--agx-white);
+	border: 1px solid var(--agx-border);
+}
+
+.agx-reach-label {
+	margin: 0 0 var(--agx-space-4);
+	font-size: var(--agx-fs-xs);
+	font-weight: var(--agx-weight-bold);
+	letter-spacing: var(--agx-tracking-wider);
+	text-transform: uppercase;
+	color: var(--agx-green-ink);
+}
+
+.agx-reach-card--network .agx-reach-label {
+	color: var(--agx-lime);
+}
+
+.agx-reach-number {
+	margin: 0;
+	font-family: var(--agx-font-head);
+	font-size: clamp(3rem, 5vw, 4.75rem);
+	font-weight: var(--agx-weight-bold);
+	line-height: 0.95;
+	letter-spacing: -0.03em;
+	color: var(--agx-forest);
+}
+
+.agx-reach-card--network .agx-reach-number {
+	color: var(--agx-white);
+}
+
+.agx-reach-unit {
+	margin: var(--agx-space-2) 0 0;
+	font-size: var(--agx-fs-lg);
+	font-weight: var(--agx-weight-semibold);
+	color: var(--agx-ink);
+}
+
+.agx-reach-card--network .agx-reach-unit {
+	color: var(--agx-white);
+}
+
+.agx-reach-countries {
+	margin: var(--agx-space-4) 0 0;
+	font-size: var(--agx-fs-sm);
+	line-height: var(--agx-lh-relaxed);
+	color: var(--agx-text-muted);
+}
+
+.agx-reach-card--network .agx-reach-countries {
+	color: rgba(255, 255, 255, 0.82);
+}
+
+.agx-reach-note {
+	margin-top: var(--agx-space-4);
+	max-width: 80ch;
+	font-size: var(--agx-fs-sm);
+	color: var(--agx-text-muted);
+}
+
+/* ---- Two-column capability lists --------------------------------------- */
+
+.wp-block-group.agx-network-section {
+	margin-top: var(--agx-space-9);
+}
+
+.wp-block-group.agx-network-list > .wp-block-group__inner-container {
+	margin-top: var(--agx-space-5);
+}
+
+ul.agx-network-list {
+	columns: 2;
+	column-gap: var(--agx-space-8);
+	list-style: none;
+	padding-left: 0;
+}
+
+.agx-network-list li {
+	position: relative;
+	break-inside: avoid;
+	padding-left: 1.5rem;
+}
+
+.agx-network-list li::before {
+	content: "✓";
+	position: absolute;
+	left: 0;
+	top: 0;
+	font-weight: var(--agx-weight-bold);
+	color: var(--agx-green);
+}
+
+/* ---- Partnership theme tags -------------------------------------------- */
+
+ul.agx-partner-tags {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--agx-space-3);
+	margin: var(--agx-space-5) 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.agx-partner-tags li {
+	margin: 0;
+	padding: var(--agx-space-3) var(--agx-space-4);
+	font-size: var(--agx-fs-sm);
+	font-weight: var(--agx-weight-medium);
+	color: var(--agx-forest);
+	background: var(--agx-sage-soft);
+	border: 1px solid var(--agx-border);
+	border-radius: var(--agx-radius-sm);
+}
+
+/* ---- Closing partnership CTA ------------------------------------------- */
+
+.wp-block-group.agx-network-cta {
+	margin-top: var(--agx-space-9);
+	padding: clamp(1.75rem, 1.2rem + 3vw, 3.5rem);
+	background: linear-gradient(150deg, var(--agx-forest), var(--agx-forest-deep));
+	color: var(--agx-white);
+	border-radius: var(--agx-radius-lg);
+}
+
+.agx-network-cta h2 {
+	margin-top: 0;
+	color: var(--agx-white);
+}
+
+.agx-network-cta p {
+	max-width: 60ch;
+	color: rgba(255, 255, 255, 0.85);
+}
+
+.agx-network-cta .wp-block-button__link {
+	background: var(--agx-lime);
+	color: var(--agx-forest-deep);
+}
+
+.agx-network-cta .wp-block-button__link:hover,
+.agx-network-cta .wp-block-button__link:focus-visible {
+	background: var(--agx-white);
+	color: var(--agx-forest-deep);
+}
+
+/* ---- Responsive -------------------------------------------------------- */
+
+@media (max-width: 900px) {
+	.wp-block-group.agx-reach-grid > .wp-block-group__inner-container {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	ul.agx-partner-tags {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 620px) {
+	ul.agx-network-list {
+		columns: 1;
+	}
+
+	ul.agx-partner-tags {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

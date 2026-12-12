@@ -1,0 +1,167 @@
+/*
+Theme Name:        Agrinexus
+Theme URI:         https://agrinexuskenya.com
+Author:            Anthony Maxmillan
+Author URI:        https://portfolio-kohl-iota-53.vercel.app/
+Description:       Custom corporate theme for Agrinexus Resilience Limited — an agricultural and agrifood systems consulting company based in Kenya. Built for climate resilience, soil health, market systems, mechanization, farmer organizations and geomatics content. No page-builder dependency.
+Version:           1.0.0
+Requires at least: 6.4
+Tested up to:      6.7
+Requires PHP:      8.0
+License:           GNU General Public License v2 or later
+License URI:       http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain:       agrinexus
+Tags:              custom-menu, custom-logo, featured-images, translation-ready, block-styles, wide-blocks
+*/
+
+/* ==========================================================================
+   DESIGN TOKENS
+   --------------------------------------------------------------------------
+   This file holds the WordPress theme header and the design system only.
+   Component CSS lives in assets/css/ and is enqueued from inc/enqueue.php.
+
+   Every colour, space and type value used anywhere in the theme resolves to
+   a custom property declared here. Change a token, the whole site follows.
+   ========================================================================== */
+
+:root {
+	/* ---- Brand palette -------------------------------------------------
+	   Sampled from the supplied official logo (2026-11-09) and adjusted only
+	   where needed for text contrast. The logo artwork itself is never
+	   recoloured or distorted. */
+	--agx-forest: #0d4a1c;
+	--agx-forest-deep: #073510;
+	--agx-forest-soft: #126326;
+	--agx-green: #4e8a2b;
+	--agx-green-soft: #6aa33d;
+	--agx-green-ink: #3f7422; /* darker green for text on light backgrounds */
+	--agx-lime: #8dc63f;
+	--agx-lime-soft: #a8d96a;
+	--agx-brown: #4e3510;
+	--agx-brown-soft: #6b4a2b;
+	--agx-sage: #dce5c8;
+	--agx-sage-soft: #e9efdd;
+	--agx-offwhite: #f8faf5;
+	--agx-white: #ffffff;
+	--agx-ink: #1f2a1f;
+	--agx-ink-soft: #4a564a;
+	--agx-ink-muted: #657265;
+	--agx-line: #dfe6d6;
+	--agx-line-dark: rgba(255, 255, 255, 0.16);
+
+	/* RGB triplets, for rgb(... / alpha) compositing without extra tokens */
+	--agx-forest-rgb: 13 74 28;
+	--agx-forest-deep-rgb: 7 53 16;
+	--agx-green-rgb: 78 138 43;
+	--agx-lime-rgb: 141 198 63;
+	--agx-ink-rgb: 31 42 31;
+	--agx-white-rgb: 255 255 255;
+
+	/* ---- Semantic roles ------------------------------------------------ */
+	--agx-bg: var(--agx-offwhite);
+	--agx-bg-alt: var(--agx-white);
+	--agx-bg-tint: var(--agx-sage-soft);
+	--agx-bg-dark: var(--agx-forest);
+	--agx-text: var(--agx-ink);
+	--agx-text-muted: var(--agx-ink-soft);
+	--agx-text-on-dark: var(--agx-white);
+	--agx-text-on-dark-muted: rgba(255, 255, 255, 0.78);
+	--agx-accent: var(--agx-lime);
+	--agx-border: var(--agx-line);
+
+	/* ---- Typography ----------------------------------------------------
+	   System stack for stage 1: zero network requests, no FOUT, no privacy
+	   or licensing questions. Swap --agx-font-display / --agx-font-body once
+	   the client approves a typeface and we self-host the woff2 files. */
+	--agx-font-display: "Segoe UI Semibold", "Segoe UI", -apple-system,
+		BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+	--agx-font-body: "Segoe UI", -apple-system, BlinkMacSystemFont,
+		"Helvetica Neue", Arial, sans-serif;
+
+	/* Fluid type scale — clamp(min, preferred, max). No media queries needed. */
+	--agx-fs-xs: 0.8125rem; /* 13px */
+	--agx-fs-sm: 0.9375rem; /* 15px */
+	--agx-fs-base: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+	--agx-fs-lg: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+	--agx-fs-h4: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+	--agx-fs-h3: clamp(1.3125rem, 1.15rem + 0.75vw, 1.75rem);
+	--agx-fs-h2: clamp(1.75rem, 1.35rem + 1.8vw, 2.75rem);
+	--agx-fs-h1: clamp(2.125rem, 1.4rem + 3.2vw, 3.75rem);
+	--agx-fs-display: clamp(2.375rem, 1.3rem + 4.6vw, 4.5rem);
+
+	--agx-lh-tight: 1.08;
+	--agx-lh-heading: 1.18;
+	--agx-lh-snug: 1.4;
+	--agx-lh-body: 1.7;
+
+	--agx-tracking-tight: -0.02em;
+	--agx-tracking-wide: 0.08em;
+	--agx-tracking-wider: 0.14em;
+
+	--agx-weight-regular: 400;
+	--agx-weight-medium: 500;
+	--agx-weight-semibold: 600;
+	--agx-weight-bold: 700;
+
+	/* ---- Spacing scale (4px base) -------------------------------------- */
+	--agx-space-1: 0.25rem; /*  4px */
+	--agx-space-2: 0.5rem; /*   8px */
+	--agx-space-3: 0.75rem; /* 12px */
+	--agx-space-4: 1rem; /*    16px */
+	--agx-space-5: 1.5rem; /*  24px */
+	--agx-space-6: 2rem; /*    32px */
+	--agx-space-7: 2.5rem; /*  40px */
+	--agx-space-8: 3rem; /*    48px */
+	--agx-space-9: 4rem; /*    64px */
+	--agx-space-10: 5rem; /*   80px */
+	--agx-space-11: 6rem; /*   96px */
+	--agx-space-12: 8rem; /*  128px */
+
+	/* Vertical rhythm for full-width sections */
+	--agx-section-y: clamp(3rem, 2rem + 5vw, 6rem);
+	--agx-section-y-sm: clamp(2rem, 1.5rem + 3vw, 3.5rem);
+
+	/* ---- Layout -------------------------------------------------------- */
+	--agx-container: 76rem; /* 1216px */
+	--agx-container-narrow: 48rem; /* 768px */
+	--agx-container-wide: 88rem; /* 1408px */
+	--agx-gutter: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+	--agx-grid-gap: clamp(1rem, 0.6rem + 1.6vw, 2rem);
+
+	/* ---- Radii --------------------------------------------------------- */
+	--agx-radius-xs: 4px;
+	--agx-radius-sm: 8px;
+	--agx-radius-md: 12px;
+	--agx-radius-lg: 20px;
+	--agx-radius-xl: 28px;
+	--agx-radius-pill: 999px;
+
+	/* ---- Elevation ----------------------------------------------------- */
+	--agx-shadow-xs: 0 1px 2px rgb(var(--agx-ink-rgb) / 0.06);
+	--agx-shadow-sm: 0 2px 8px rgb(var(--agx-ink-rgb) / 0.06);
+	--agx-shadow-md: 0 8px 24px rgb(var(--agx-ink-rgb) / 0.08);
+	--agx-shadow-lg: 0 18px 48px rgb(var(--agx-ink-rgb) / 0.12);
+
+	/* ---- Motion -------------------------------------------------------- */
+	--agx-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+	--agx-dur-fast: 140ms;
+	--agx-dur: 240ms;
+	--agx-dur-slow: 420ms;
+
+	/* ---- Chrome -------------------------------------------------------- */
+	--agx-header-h: 92px;
+	--agx-header-h-sm: 92px;
+	--agx-focus-ring: 0 0 0 3px rgb(141 198 63 / 0.55);
+	--agx-z-header: 100;
+	--agx-z-nav: 90;
+	--agx-z-overlay: 200;
+}
+
+/* Respect the OS-level reduced-motion preference globally. */
+@media (prefers-reduced-motion: reduce) {
+	:root {
+		--agx-dur-fast: 0ms;
+		--agx-dur: 0ms;
+		--agx-dur-slow: 0ms;
+	}
+}

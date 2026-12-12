@@ -1,0 +1,25 @@
+# Normalize text files in Git; keep binary assets binary.
+* text=auto eol=lf
+
+*.php text
+*.css text
+*.js text
+*.json text
+*.md text
+*.txt text
+*.yml text
+*.yaml text
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.svg text
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.eot binary
+*.pdf binary
+*.docx binary
+*.zip binary

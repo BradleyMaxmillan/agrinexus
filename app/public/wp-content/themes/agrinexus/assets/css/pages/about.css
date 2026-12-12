@@ -1,0 +1,177 @@
+/* ==========================================================================
+   ABOUT US — page-specific composition
+   Loaded only on the About page. Shared typography, buttons, colours and
+   spacing still come from style.css, base.css and components.css.
+   ========================================================================== */
+
+.agx-about-media {
+	margin: 0 0 var(--agx-space-9);
+}
+
+.agx-about-media img {
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+	border-radius: var(--agx-radius-lg);
+}
+
+.agx-about-intro {
+	margin-bottom: var(--agx-space-9);
+}
+
+.agx-about-intro > .wp-block-group__inner-container > p {
+	max-width: 70ch;
+}
+
+.agx-about-section {
+	margin-top: var(--agx-space-9);
+}
+
+.agx-about-story {
+	margin-top: var(--agx-space-9);
+	max-width: 70ch;
+}
+
+.agx-cta-inline {
+	margin-top: var(--agx-space-10);
+}
+
+.agx-about-intro__lede {
+	font-size: var(--agx-fs-lg);
+	color: var(--agx-text-muted);
+}
+
+/* ---- Vision and mission ----------------------------------------------- */
+
+.wp-block-group.agx-vm-grid > .wp-block-group__inner-container {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--agx-grid-gap);
+}
+
+.wp-block-group.agx-vm-card {
+	margin-block: 0;
+	padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+	background: var(--agx-white);
+	border: 1px solid var(--agx-border);
+	border-radius: var(--agx-radius-lg);
+}
+
+.agx-vm-card h2 {
+	margin-bottom: var(--agx-space-4);
+	font-size: var(--agx-fs-h3);
+}
+
+.agx-vm-card p {
+	margin: 0;
+	font-size: var(--agx-fs-lg);
+	color: var(--agx-text-muted);
+}
+
+/* ---- Values ------------------------------------------------------------ */
+
+.wp-block-group.agx-values-grid > .wp-block-group__inner-container {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--agx-space-6) var(--agx-space-5);
+}
+
+.wp-block-group.agx-value {
+	margin-block: 0;
+	padding-top: var(--agx-space-4);
+	border-top: 2px solid var(--agx-lime);
+}
+
+.agx-value h3 {
+	margin-bottom: var(--agx-space-2);
+	font-size: var(--agx-fs-h4);
+}
+
+.agx-value p {
+	margin: 0;
+	font-size: var(--agx-fs-sm);
+	color: var(--agx-text-muted);
+	line-height: var(--agx-lh-snug);
+}
+
+/* ---- Six-step approach ------------------------------------------------- */
+
+/* .agx-steps is shared in components.css because Our Services also uses it. */
+
+/* ---- Farmer-centred / market-oriented philosophy ----------------------- */
+
+.wp-block-group.agx-philosophy {
+	margin-top: var(--agx-space-9);
+	padding: clamp(1.75rem, 1.2rem + 3vw, 3.5rem);
+	background: linear-gradient(150deg, var(--agx-forest), var(--agx-forest-deep));
+	color: var(--agx-white);
+	border-radius: var(--agx-radius-lg);
+}
+
+.agx-philosophy h2,
+.agx-philosophy h3 {
+	color: var(--agx-white);
+}
+
+.agx-philosophy h3 {
+	margin-top: var(--agx-space-6);
+	font-size: var(--agx-fs-h4);
+}
+
+.agx-philosophy p {
+	color: var(--agx-text-on-dark-muted);
+}
+
+.agx-philosophy .wp-block-quote {
+	margin: var(--agx-space-6) 0;
+	padding: var(--agx-space-5);
+	background: rgb(var(--agx-white-rgb) / 0.08);
+	border-left: 3px solid var(--agx-lime);
+	border-radius: 0 var(--agx-radius-sm) var(--agx-radius-sm) 0;
+}
+
+.agx-philosophy .wp-block-quote p {
+	margin: 0;
+	font-size: var(--agx-fs-lg);
+	font-style: italic;
+	color: var(--agx-white);
+}
+
+/* ---- Story ------------------------------------------------------------- */
+
+.agx-about-story p {
+	font-size: var(--agx-fs-lg);
+	color: var(--agx-text-muted);
+}
+
+/* ---- Responsive -------------------------------------------------------- */
+
+@media (max-width: 900px) {
+	.wp-block-group.agx-vm-grid > .wp-block-group__inner-container {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.wp-block-group.agx-values-grid > .wp-block-group__inner-container {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 620px) {
+	.wp-block-group.agx-values-grid > .wp-block-group__inner-container {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* Supplied-image story figure. */
+.agx-about-story-image {
+	margin: 0 0 var(--agx-space-6);
+	overflow: hidden;
+	border-radius: var(--agx-radius-lg);
+}
+
+.agx-about-story-image img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 7;
+	object-fit: cover;
+}

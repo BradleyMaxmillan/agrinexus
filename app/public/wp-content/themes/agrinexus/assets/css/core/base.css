@@ -1,0 +1,389 @@
+/* ==========================================================================
+   BASE — reset, typography, layout primitives, utilities
+   Depends on the design tokens declared in style.css.
+   ========================================================================== */
+
+/* ---- Reset ------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+	scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+}
+
+body {
+	margin: 0;
+	background-color: var(--agx-bg);
+	color: var(--agx-text);
+	font-family: var(--agx-font-body);
+	font-size: var(--agx-fs-base);
+	line-height: var(--agx-lh-body);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	overflow-x: hidden;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+	display: block;
+	max-width: 100%;
+}
+
+img {
+	height: auto;
+}
+
+/* Prevent SVG icons from being stretched by flex parents. */
+svg {
+	flex-shrink: 0;
+}
+
+input,
+button,
+textarea,
+select {
+	font: inherit;
+	color: inherit;
+}
+
+button {
+	cursor: pointer;
+	background: none;
+	border: 0;
+	padding: 0;
+}
+
+/* ---- Typography -------------------------------------------------------- */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	margin: 0 0 var(--agx-space-4);
+	font-family: var(--agx-font-display);
+	font-weight: var(--agx-weight-bold);
+	line-height: var(--agx-lh-heading);
+	letter-spacing: var(--agx-tracking-tight);
+	color: var(--agx-text);
+	text-wrap: balance;
+}
+
+h1 {
+	font-size: var(--agx-fs-h1);
+	line-height: var(--agx-lh-tight);
+}
+
+h2 {
+	font-size: var(--agx-fs-h2);
+}
+
+h3 {
+	font-size: var(--agx-fs-h3);
+}
+
+h4 {
+	font-size: var(--agx-fs-h4);
+	letter-spacing: 0;
+}
+
+h5,
+h6 {
+	font-size: var(--agx-fs-lg);
+	letter-spacing: 0;
+}
+
+p {
+	margin: 0 0 var(--agx-space-4);
+}
+
+p:last-child {
+	margin-bottom: 0;
+}
+
+a {
+	color: var(--agx-forest);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.18em;
+	transition: color var(--agx-dur-fast) var(--agx-ease);
+}
+
+a:hover {
+	color: var(--agx-green-ink);
+}
+
+strong,
+b {
+	font-weight: var(--agx-weight-semibold);
+}
+
+small {
+	font-size: var(--agx-fs-sm);
+}
+
+ul,
+ol {
+	margin: 0 0 var(--agx-space-4);
+	padding-left: var(--agx-space-5);
+}
+
+li + li {
+	margin-top: var(--agx-space-2);
+}
+
+blockquote {
+	margin: var(--agx-space-6) 0;
+	padding-left: var(--agx-space-5);
+	border-left: 3px solid var(--agx-lime);
+	font-size: var(--agx-fs-lg);
+	font-style: italic;
+	color: var(--agx-ink-soft);
+}
+
+hr {
+	margin: var(--agx-space-8) 0;
+	border: 0;
+	border-top: 1px solid var(--agx-border);
+}
+
+code,
+kbd,
+pre {
+	font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+	font-size: 0.9em;
+}
+
+pre {
+	overflow-x: auto;
+	padding: var(--agx-space-4);
+	background: var(--agx-ink);
+	color: var(--agx-offwhite);
+	border-radius: var(--agx-radius-sm);
+}
+
+/* ---- Focus visibility --------------------------------------------------
+   Never remove focus outlines. Replace them with something visible that
+   works on both light and dark backgrounds. */
+
+:focus-visible {
+	outline: 2px solid var(--agx-forest);
+	outline-offset: 3px;
+	border-radius: var(--agx-radius-xs);
+}
+
+.agx-on-dark :focus-visible,
+.agx-section--dark :focus-visible {
+	outline-color: var(--agx-lime);
+}
+
+/* ---- Layout primitives ------------------------------------------------- */
+
+.agx-container {
+	width: 100%;
+	max-width: var(--agx-container);
+	margin-inline: auto;
+	padding-inline: var(--agx-gutter);
+}
+
+.agx-container--narrow {
+	max-width: var(--agx-container-narrow);
+}
+
+.agx-container--wide {
+	max-width: var(--agx-container-wide);
+}
+
+.agx-section {
+	padding-block: var(--agx-section-y);
+}
+
+.agx-section--tight {
+	padding-block: var(--agx-section-y-sm);
+}
+
+.agx-section--tint {
+	background-color: var(--agx-bg-tint);
+}
+
+.agx-section--alt {
+	background-color: var(--agx-bg-alt);
+}
+
+.agx-section--dark {
+	background-color: var(--agx-bg-dark);
+	color: var(--agx-text-on-dark);
+}
+
+.agx-section--dark h1,
+.agx-section--dark h2,
+.agx-section--dark h3,
+.agx-section--dark h4 {
+	color: var(--agx-text-on-dark);
+}
+
+.agx-section--dark p {
+	color: var(--agx-text-on-dark-muted);
+}
+
+.agx-section--dark a:not(.agx-btn) {
+	color: var(--agx-lime-soft);
+}
+
+/* ---- Grid helpers ------------------------------------------------------ */
+
+.agx-grid {
+	display: grid;
+	gap: var(--agx-grid-gap);
+}
+
+.agx-grid--2 {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.agx-grid--3 {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.agx-grid--4 {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 900px) {
+	.agx-grid--3,
+	.agx-grid--4 {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 620px) {
+	.agx-grid--2,
+	.agx-grid--3,
+	.agx-grid--4 {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* ---- Utilities --------------------------------------------------------- */
+
+.agx-visually-hidden {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* Skip link: hidden until focused, then pinned to the top-left. */
+.agx-skip-link {
+	position: absolute;
+	top: var(--agx-space-2);
+	left: var(--agx-space-2);
+	z-index: calc(var(--agx-z-overlay) + 10);
+	padding: var(--agx-space-3) var(--agx-space-5);
+	background: var(--agx-forest);
+	color: var(--agx-white);
+	font-weight: var(--agx-weight-semibold);
+	border-radius: var(--agx-radius-sm);
+	transform: translateY(-150%);
+	transition: transform var(--agx-dur) var(--agx-ease);
+}
+
+.agx-skip-link:focus {
+	transform: translateY(0);
+	color: var(--agx-white);
+}
+
+.agx-text-center {
+	text-align: center;
+}
+
+.agx-text-muted {
+	color: var(--agx-text-muted);
+}
+
+.agx-mt-0 {
+	margin-top: 0;
+}
+
+.agx-mb-0 {
+	margin-bottom: 0;
+}
+
+/* ---- WordPress core classes -------------------------------------------- */
+
+.alignwide {
+	width: 100%;
+	max-width: var(--agx-container-wide);
+	margin-inline: auto;
+}
+
+.alignfull {
+	width: 100vw;
+	max-width: 100vw;
+	margin-left: calc(50% - 50vw);
+}
+
+.aligncenter {
+	margin-inline: auto;
+}
+
+.alignleft {
+	float: left;
+	margin: 0 var(--agx-space-5) var(--agx-space-4) 0;
+}
+
+.alignright {
+	float: right;
+	margin: 0 0 var(--agx-space-4) var(--agx-space-5);
+}
+
+.wp-caption {
+	max-width: 100%;
+	margin-bottom: var(--agx-space-4);
+}
+
+.wp-caption-text {
+	margin-top: var(--agx-space-2);
+	font-size: var(--agx-fs-sm);
+	color: var(--agx-text-muted);
+}
+
+.screen-reader-text {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+}
+
+/* Admin bar offset. WordPress adds a 32px bar (46px under 783px). */
+body.admin-bar .agx-header {
+	top: 32px;
+}
+
+@media screen and (max-width: 782px) {
+	body.admin-bar .agx-header {
+		top: 46px;
+	}
+}

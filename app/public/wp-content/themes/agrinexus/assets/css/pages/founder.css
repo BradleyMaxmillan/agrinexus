@@ -1,0 +1,198 @@
+/* ==========================================================================
+   FOUNDER — page-specific composition
+   Loaded only on the Founder page. All copy remains Gutenberg content.
+   ========================================================================== */
+
+.agx-founder-head {
+	padding: clamp(3rem, 2rem + 5vw, 5rem) 0;
+	background: var(--agx-sage-soft);
+}
+
+.agx-founder-head__grid {
+	display: grid;
+	grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+	gap: clamp(2rem, 1.5rem + 4vw, 5rem);
+	align-items: center;
+}
+
+.agx-founder-portrait {
+	margin: 0;
+	overflow: hidden;
+	background: var(--agx-white);
+	border: 1px solid var(--agx-border);
+	border-radius: var(--agx-radius-lg);
+	box-shadow: var(--agx-shadow-md);
+}
+
+.agx-founder-portrait img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
+}
+
+.agx-founder-portrait__placeholder {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: var(--agx-space-3);
+	aspect-ratio: 4 / 5;
+	padding: var(--agx-space-6);
+	text-align: center;
+	color: var(--agx-white);
+	background:
+		radial-gradient(circle at 30% 25%, rgba(141, 198, 63, 0.3), transparent 55%),
+		linear-gradient(150deg, var(--agx-forest), var(--agx-forest-deep));
+}
+
+.agx-founder-portrait__placeholder span {
+	font-family: var(--agx-font-head);
+	font-size: clamp(4rem, 8vw, 7rem);
+	font-weight: var(--agx-weight-bold);
+	line-height: 1;
+	letter-spacing: -0.04em;
+	color: var(--agx-lime);
+}
+
+.agx-founder-portrait__placeholder small {
+	font-size: var(--agx-fs-xs);
+	font-weight: var(--agx-weight-semibold);
+	letter-spacing: var(--agx-tracking-wide);
+	text-transform: uppercase;
+	color: rgba(255, 255, 255, 0.82);
+}
+
+.agx-founder-head__role {
+	margin: 0 0 var(--agx-space-4);
+	font-size: var(--agx-fs-sm);
+	font-weight: var(--agx-weight-bold);
+	letter-spacing: var(--agx-tracking-wider);
+	text-transform: uppercase;
+	color: var(--agx-green-ink);
+}
+
+.agx-founder-head h1 {
+	margin: 0;
+	font-size: clamp(2.6rem, 5vw, 4.6rem);
+	line-height: var(--agx-lh-tight);
+	letter-spacing: var(--agx-tracking-tight);
+}
+
+/* ---- Founder content ---------------------------------------------------- */
+
+.agx-founder-content {
+	max-width: 860px;
+	margin: 0 auto;
+}
+
+.agx-founder-content > .wp-block-group__inner-container > p,
+.agx-founder-content > p {
+	max-width: 70ch;
+}
+
+.agx-founder-content h2 {
+	margin-top: var(--agx-space-9);
+}
+
+.agx-founder-content h2:first-child {
+	margin-top: 0;
+}
+
+.agx-founder-note {
+	max-width: 75ch;
+	padding: var(--agx-space-4) var(--agx-space-5);
+	font-size: var(--agx-fs-sm);
+	line-height: var(--agx-lh-relaxed);
+	color: var(--agx-text-muted);
+	background: var(--agx-paper);
+	border-left: 3px solid var(--agx-lime);
+}
+
+.agx-founder-achievements {
+	padding: 0;
+	list-style: none;
+}
+
+.agx-founder-achievements li {
+	position: relative;
+	padding-left: 1.75rem;
+}
+
+.agx-founder-achievements li + li {
+	margin-top: var(--agx-space-3);
+}
+
+.agx-founder-achievements li::before {
+	content: "✓";
+	position: absolute;
+	left: 0;
+	font-weight: var(--agx-weight-bold);
+	color: var(--agx-green);
+}
+
+.agx-founder-motto {
+	margin-top: var(--agx-space-5);
+	padding: var(--agx-space-5);
+	font-family: var(--agx-font-head);
+	font-size: var(--agx-fs-lg);
+	font-style: italic;
+	line-height: var(--agx-lh-snug);
+	color: var(--agx-brown);
+	background: var(--agx-sage-soft);
+	border-left: 3px solid var(--agx-lime);
+}
+
+/* ---- Closing CTA -------------------------------------------------------- */
+
+.wp-block-group.agx-founder-cta {
+	margin-top: var(--agx-space-9);
+	padding: clamp(1.75rem, 1.2rem + 3vw, 3.5rem);
+	background: linear-gradient(150deg, var(--agx-forest), var(--agx-forest-deep));
+	color: var(--agx-white);
+	border-radius: var(--agx-radius-lg);
+}
+
+.agx-founder-cta h2 {
+	margin-top: 0;
+	color: var(--agx-white);
+}
+
+.agx-founder-cta p {
+	max-width: 65ch;
+	color: rgba(255, 255, 255, 0.85);
+}
+
+.agx-founder-cta .wp-block-button__link {
+	background: var(--agx-lime);
+	color: var(--agx-forest-deep);
+}
+
+.agx-founder-cta .wp-block-button__link:hover,
+.agx-founder-cta .wp-block-button__link:focus-visible {
+	background: var(--agx-white);
+	color: var(--agx-forest-deep);
+}
+
+/* ---- Responsive --------------------------------------------------------- */
+
+@media (max-width: 900px) {
+	.agx-founder-head__grid {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--agx-space-6);
+	}
+
+	.agx-founder-portrait {
+		max-width: 300px;
+	}
+}
+
+@media (max-width: 620px) {
+	.agx-founder-portrait {
+		max-width: 100%;
+	}
+
+	.agx-founder-head h1 {
+		font-size: clamp(2.2rem, 10vw, 3rem);
+	}
+}

@@ -1,0 +1,180 @@
+/* ==========================================================================
+   WHAT WE DO — page-specific composition
+   Loaded only on the What We Do page. Shared tokens, type, buttons and
+   spacing remain in style.css, base.css and components.css.
+   ========================================================================== */
+
+.agx-wwd-media {
+	margin: 0 0 var(--agx-space-9);
+}
+
+.agx-wwd-media img {
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+	border-radius: var(--agx-radius-lg);
+}
+
+/* ---- Six-area overview index ------------------------------------------ */
+
+.wp-block-group.agx-wwd-index > .wp-block-group__inner-container {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--agx-space-4);
+	margin-top: var(--agx-space-6);
+}
+
+.wp-block-group.agx-wwd-index__item {
+	padding: var(--agx-space-5);
+	background: var(--agx-white);
+	border: 1px solid var(--agx-border);
+	border-radius: var(--agx-radius-md);
+	transition: border-color var(--agx-dur) var(--agx-ease),
+		box-shadow var(--agx-dur) var(--agx-ease),
+		transform var(--agx-dur) var(--agx-ease);
+}
+
+.wp-block-group.agx-wwd-index__item:hover,
+.wp-block-group.agx-wwd-index__item:focus-within {
+	border-color: var(--agx-sage);
+	box-shadow: var(--agx-shadow-sm);
+	transform: translateY(-3px);
+}
+
+.agx-wwd-index__item h3 {
+	margin: 0 0 var(--agx-space-2);
+	font-size: var(--agx-fs-h4);
+	line-height: var(--agx-lh-snug);
+}
+
+.agx-wwd-index__item h3 a {
+	color: var(--agx-ink);
+	text-decoration: none;
+}
+
+.agx-wwd-index__item h3 a:hover {
+	color: var(--agx-forest);
+}
+
+.agx-wwd-index__item p {
+	margin: 0;
+	font-size: var(--agx-fs-sm);
+	color: var(--agx-text-muted);
+	line-height: var(--agx-lh-snug);
+}
+
+/* ---- Detailed expertise sections -------------------------------------- */
+
+.wp-block-group.agx-expertise {
+	margin-top: var(--agx-space-9);
+	padding-top: var(--agx-space-7);
+	border-top: 1px solid var(--agx-border);
+}
+
+.wp-block-group.agx-expertise > .wp-block-group__inner-container {
+	display: grid;
+	grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+	gap: clamp(1.5rem, 1rem + 3vw, 3.5rem);
+	align-items: start;
+}
+
+.agx-expertise__intro h2 {
+	margin-bottom: var(--agx-space-3);
+}
+
+.agx-expertise__strapline {
+	margin: 0;
+	font-size: var(--agx-fs-lg);
+	font-weight: var(--agx-weight-semibold);
+	color: var(--agx-green-ink);
+}
+
+.agx-expertise__detail p:first-child {
+	margin-top: 0;
+}
+
+.agx-expertise__detail h3 {
+	margin-top: var(--agx-space-5);
+	font-family: var(--agx-font-body);
+	font-size: var(--agx-fs-xs);
+	font-weight: var(--agx-weight-bold);
+	letter-spacing: var(--agx-tracking-wider);
+	text-transform: uppercase;
+	color: var(--agx-text-muted);
+}
+
+.agx-expertise__detail ul {
+	margin-bottom: 0;
+}
+
+/* ---- Cross-cutting capabilities and Innovation & Learning -------------- */
+
+.wp-block-group.agx-capabilities,
+.wp-block-group.agx-innovation {
+	margin-top: var(--agx-space-9);
+	padding: clamp(1.5rem, 1rem + 2.5vw, 3rem);
+	border: 1px solid var(--agx-border);
+	border-radius: var(--agx-radius-lg);
+}
+
+.wp-block-group.agx-capabilities {
+	background: var(--agx-white);
+}
+
+.wp-block-group.agx-innovation {
+	background: var(--agx-sage-soft);
+}
+
+.agx-capabilities h2,
+.agx-innovation h2 {
+	margin-bottom: var(--agx-space-3);
+}
+
+.agx-capability-list,
+.agx-innovation-list {
+	margin-top: var(--agx-space-5);
+	columns: 2;
+	column-gap: var(--agx-space-8);
+}
+
+.agx-capability-list li,
+.agx-innovation-list li {
+	break-inside: avoid;
+}
+
+/* ---- Responsive -------------------------------------------------------- */
+
+@media (max-width: 900px) {
+	.wp-block-group.agx-wwd-index > .wp-block-group__inner-container {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.wp-block-group.agx-expertise > .wp-block-group__inner-container {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.agx-capability-list,
+	.agx-innovation-list {
+		columns: 1;
+	}
+}
+
+@media (max-width: 620px) {
+	.wp-block-group.agx-wwd-index > .wp-block-group__inner-container {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* Supplied-image support in each expertise introduction. */
+.agx-expertise__image {
+	margin: var(--agx-space-5) 0 0;
+	overflow: hidden;
+	border-radius: var(--agx-radius-md);
+}
+
+.agx-expertise__image img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="Neutral agricultural placeholder">
+	<rect width="800" height="600" fill="#e9efdd"/>
+	<path d="M0 430 C 150 360, 260 470, 400 410 S 650 330, 800 390 V 600 H 0 Z" fill="#dce5c8"/>
+	<path d="M0 500 C 170 450, 300 540, 460 480 S 690 430, 800 470 V 600 H 0 Z" fill="#8dc63f" opacity="0.38"/>
+	<path d="M0 555 C 190 515, 330 585, 520 535 S 710 515, 800 540 V 600 H 0 Z" fill="#4e8a2b" opacity="0.35"/>
+	<path d="M400 445 V 300" fill="none" stroke="#0d4a1c" stroke-width="10" stroke-linecap="round"/>
+	<path d="M400 355 C 330 355, 285 310, 285 245 C 355 245, 400 290, 400 355 Z" fill="#4e8a2b"/>
+	<path d="M400 390 C 470 390, 515 345, 515 280 C 445 280, 400 325, 400 390 Z" fill="#8dc63f"/>
+	<circle cx="160" cy="150" r="46" fill="#f8faf5" opacity="0.9"/>
+	<circle cx="215" cy="135" r="30" fill="#f8faf5" opacity="0.9"/>
+</svg>

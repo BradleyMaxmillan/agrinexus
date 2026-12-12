@@ -1,0 +1,83 @@
+/* ==========================================================================
+   EDITOR — styles loaded inside the block editor canvas
+   Mirrors the front-end typography so editors see what visitors will see.
+   Design tokens are duplicated here because the editor does not load style.css.
+   ========================================================================== */
+
+:root {
+	--agx-forest: #0a5a1f;
+	--agx-green: #4f8a2b;
+	--agx-lime: #8dc63f;
+	--agx-brown: #6b4a2b;
+	--agx-sage: #dce5c8;
+	--agx-sage-soft: #e9efdd;
+	--agx-offwhite: #f8faf5;
+	--agx-ink: #1f2a1f;
+	--agx-ink-soft: #4a564a;
+	--agx-line: #dfe6d6;
+	--agx-font-display: "Segoe UI Semibold", "Segoe UI", -apple-system,
+		BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+	--agx-font-body: "Segoe UI", -apple-system, BlinkMacSystemFont,
+		"Helvetica Neue", Arial, sans-serif;
+}
+
+.editor-styles-wrapper {
+	background-color: var(--agx-offwhite);
+	color: var(--agx-ink);
+	font-family: var(--agx-font-body);
+	font-size: 1.0625rem;
+	line-height: 1.7;
+}
+
+.editor-styles-wrapper h1,
+.editor-styles-wrapper h2,
+.editor-styles-wrapper h3,
+.editor-styles-wrapper h4,
+.editor-styles-wrapper h5,
+.editor-styles-wrapper h6 {
+	font-family: var(--agx-font-display);
+	font-weight: 700;
+	line-height: 1.18;
+	letter-spacing: -0.02em;
+	color: var(--agx-ink);
+}
+
+.editor-styles-wrapper h1 {
+	font-size: 2.75rem;
+}
+
+.editor-styles-wrapper h2 {
+	font-size: 2rem;
+}
+
+.editor-styles-wrapper h3 {
+	font-size: 1.5rem;
+}
+
+.editor-styles-wrapper h4 {
+	font-size: 1.25rem;
+	letter-spacing: 0;
+}
+
+.editor-styles-wrapper a {
+	color: var(--agx-forest);
+}
+
+.editor-styles-wrapper blockquote {
+	padding-left: 1.5rem;
+	border-left: 3px solid var(--agx-lime);
+	font-style: italic;
+	color: var(--agx-ink-soft);
+}
+
+.editor-styles-wrapper .wp-block {
+	max-width: 48rem;
+}
+
+.editor-styles-wrapper .wp-block[data-align="wide"] {
+	max-width: 88rem;
+}
+
+.editor-styles-wrapper .wp-block[data-align="full"] {
+	max-width: none;
+}

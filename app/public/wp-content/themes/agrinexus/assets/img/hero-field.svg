@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Illustrated East African agricultural landscape with fields and trees">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f7e9"/><stop offset="0.55" stop-color="#dfe8ca"/><stop offset="1" stop-color="#b9d09b"/></linearGradient>
+    <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#81a765"/><stop offset="1" stop-color="#557e42"/></linearGradient>
+    <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f8d3d"/><stop offset="1" stop-color="#356b25"/></linearGradient>
+    <linearGradient id="field" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc34d"/><stop offset="0.55" stop-color="#5f9b31"/><stop offset="1" stop-color="#2d5a24"/></linearGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fff9cb" stop-opacity="0.95"/><stop offset="1" stop-color="#fff9cb" stop-opacity="0"/></radialGradient>
+    <linearGradient id="trunk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60452d"/><stop offset="1" stop-color="#3f2d1d"/></linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+  <circle cx="1215" cy="205" r="180" fill="url(#sun)"/><circle cx="1215" cy="205" r="58" fill="#fff7c7" opacity="0.85"/>
+  <g fill="#fff" opacity="0.35"><ellipse cx="980" cy="170" rx="100" ry="18"/><ellipse cx="1060" cy="150" rx="65" ry="12"/></g>
+  <path d="M0 470 C220 375 400 400 570 445 C760 495 940 390 1140 405 C1330 420 1490 385 1600 350 L1600 640 L0 640 Z" fill="url(#hillFar)"/>
+  <path d="M0 565 C240 470 460 510 650 560 C870 620 1050 505 1260 500 C1410 497 1530 475 1600 450 L1600 760 L0 760 Z" fill="url(#hillMid)"/>
+  <path d="M0 690 C260 600 510 660 740 705 C980 752 1190 650 1390 620 C1490 605 1560 595 1600 590 L1600 1000 L0 1000 Z" fill="url(#field)"/>
+  <g fill="none" stroke="#c7df85" stroke-width="5" opacity="0.7"><path d="M0 760 C260 670 510 730 740 775 C980 822 1190 720 1390 690 C1490 675 1560 665 1600 660"/><path d="M0 830 C260 740 510 800 740 845 C980 892 1190 790 1390 760 C1490 745 1560 735 1600 730"/><path d="M0 900 C260 810 510 870 740 915 C980 962 1190 860 1390 830 C1490 815 1560 805 1600 800"/><path d="M0 970 C260 880 510 940 740 985 C980 1032 1190 930 1390 900 C1490 885 1560 875 1600 870"/></g>
+  <g opacity="0.95"><path d="M1180 640 L1225 635 L1220 760 L1175 765 Z" fill="url(#trunk)"/><circle cx="1198" cy="600" r="82" fill="#3f7422"/><circle cx="1148" cy="635" r="62" fill="#4e8a2b"/><circle cx="1245" cy="640" r="58" fill="#619b37"/><path d="M1080 690 L1125 685 L1120 780 L1075 785 Z" fill="url(#trunk)"/><circle cx="1098" cy="650" r="58" fill="#356b25"/><circle cx="1055" cy="680" r="42" fill="#4e8a2b"/><circle cx="1140" cy="680" r="38" fill="#5b8f35"/></g>
+  <g fill="#f5f1dc" opacity="0.8"><path d="M500 640 l16-40 l16 40 z"/><path d="M536 650 l13-30 l13 30 z"/><path d="M570 645 l12-26 l12 26 z"/></g>
+  <g fill="#0d4a1c" opacity="0.12"><ellipse cx="360" cy="720" rx="240" ry="22"/><ellipse cx="1160" cy="790" rx="170" ry="18"/></g>
+</svg>

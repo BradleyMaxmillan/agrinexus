@@ -1,0 +1,589 @@
+/* ==========================================================================
+   HOME — front page layout only
+   Loaded on is_front_page() alone so inner pages do not download it.
+   ========================================================================== */
+
+/* ---- Hero -------------------------------------------------------------- */
+
+.agx-hero {
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	align-items: center;
+	min-height: clamp(520px, 72vh, 760px);
+	padding-block: var(--agx-space-10);
+	background-color: var(--agx-forest-deep);
+	color: var(--agx-white);
+	overflow: hidden;
+}
+
+.agx-hero__media {
+	position: absolute;
+	inset: 0;
+	z-index: -2;
+}
+
+.agx-hero__media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center 40%;
+}
+
+/* Placeholder gradient when no hero image is assigned in the Customizer. */
+.agx-hero__media--placeholder {
+	background:
+		radial-gradient(circle at 78% 30%, rgb(var(--agx-green-rgb) / 0.55), transparent 55%),
+		linear-gradient(150deg, var(--agx-forest-deep), var(--agx-forest) 55%, var(--agx-green));
+}
+
+/*
+ * Scrim. Two stops: a strong left-to-right wash so the headline stays legible
+ * over a busy photograph, plus a slight bottom lift. Kept as a separate layer
+ * so the image itself is never darkened destructively.
+ */
+.agx-hero__scrim {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background:
+		linear-gradient(
+			100deg,
+			rgb(var(--agx-forest-deep-rgb) / 0.92) 0%,
+			rgb(var(--agx-forest-deep-rgb) / 0.78) 42%,
+			rgb(var(--agx-forest-deep-rgb) / 0.35) 72%,
+			rgb(var(--agx-forest-deep-rgb) / 0.55) 100%
+		);
+}
+
+.agx-hero__inner {
+	width: 100%;
+}
+
+.agx-hero__content {
+	max-width: 40rem;
+}
+
+.agx-hero__badge {
+	display: inline-block;
+	margin-bottom: var(--agx-space-5);
+	padding: 0.4375rem var(--agx-space-4);
+	font-size: var(--agx-fs-xs);
+	font-weight: var(--agx-weight-bold);
+	letter-spacing: var(--agx-tracking-wide);
+	text-transform: uppercase;
+	color: var(--agx-white);
+	background: var(--agx-forest-soft);
+	border-radius: var(--agx-radius-pill);
+	backdrop-filter: blur(4px);
+}
+
+.agx-hero__title {
+	margin: 0 0 var(--agx-space-5);
+	font-size: var(--agx-fs-display);
+	line-height: var(--agx-lh-tight);
+	letter-spacing: var(--agx-tracking-tight);
+	color: var(--agx-white);
+	text-wrap: balance;
+}
+
+.agx-hero__lede {
+	max-width: 34rem;
+	margin: 0 0 var(--agx-space-7);
+	font-size: var(--agx-fs-lg);
+	line-height: var(--agx-lh-snug);
+	color: rgb(var(--agx-white-rgb) / 0.88);
+}
+
+/*
+ * .agx-hero__actions and its mobile rule now live in components.css, because
+ * 404.php uses them and this file only loads on the front page.
+ */
+
+@media (max-width: 620px) {
+	.agx-hero {
+		min-height: auto;
+		padding-block: var(--agx-space-9) var(--agx-space-10);
+	}
+}
+
+/* ---- Stats band -------------------------------------------------------- */
+
+.agx-stats-band {
+	padding-block: var(--agx-space-6);
+	background: var(--agx-white);
+	border-bottom: 1px solid var(--agx-border);
+}
+
+/* ---- Purpose / focus areas -------------------------------------------- */
+
+.agx-purpose {
+	background: var(--agx-offwhite);
+}
+
+.agx-purpose__grid {
+	display: grid;
+	grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+	gap: clamp(2rem, 1rem + 4vw, 4.5rem);
+	align-items: start;
+}
+
+@media (max-width: 900px) {
+	.agx-purpose__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.agx-purpose__intro h2 {
+	margin-bottom: var(--agx-space-5);
+}
+
+.agx-purpose__intro p {
+	font-size: var(--agx-fs-lg);
+	color: var(--agx-text-muted);
+	margin-bottom: var(--agx-space-6);
+}
+
+/*
+ * Two columns, not three. Six tiles at three-up inside a 1.2fr column gives
+ * each tile roughly 150px, which forces every summary to wrap to five lines.
+ * Two-up gives a comfortable measure and keeps the grid balanced (3 rows x 2).
+ */
+.agx-purpose__tiles {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--agx-space-4);
+}
+
+@media (max-width: 1100px) {
+	.agx-purpose__tiles {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 480px) {
+	.agx-purpose__tiles {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* ---- Partnership CTA band --------------------------------------------- */
+
+.agx-cta-band {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	overflow: hidden;
+	background: var(--agx-forest);
+	color: var(--agx-white);
+}
+
+@media (max-width: 900px) {
+	.agx-cta-band {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.agx-cta-band__media {
+	position: relative;
+	min-height: 320px;
+}
+
+.agx-cta-band__media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.agx-cta-band__media--placeholder {
+	background:
+		radial-gradient(circle at 30% 70%, rgb(var(--agx-lime-rgb) / 0.4), transparent 60%),
+		linear-gradient(140deg, var(--agx-green), var(--agx-forest-deep));
+}
+
+.agx-cta-band__body {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	padding: clamp(2rem, 1.2rem + 4vw, 4.5rem);
+	background: linear-gradient(150deg, var(--agx-forest), var(--agx-forest-deep));
+}
+
+/* Decorative leaf wash, kept behind the text. */
+.agx-cta-band__body::after {
+	content: "";
+	position: absolute;
+	right: -60px;
+	bottom: -60px;
+	width: 320px;
+	height: 320px;
+	background: radial-gradient(circle, rgb(var(--agx-lime-rgb) / 0.18), transparent 68%);
+	pointer-events: none;
+}
+
+.agx-cta-band__body > * {
+	position: relative;
+	z-index: 1;
+}
+
+.agx-cta-band__body h2 {
+	margin-bottom: var(--agx-space-4);
+	color: var(--agx-white);
+	max-width: 22ch;
+}
+
+.agx-cta-band__body p {
+	max-width: 40ch;
+	margin-bottom: var(--agx-space-6);
+	color: rgb(var(--agx-white-rgb) / 0.82);
+}
+
+/* ---- Insights + about split ------------------------------------------- */
+
+.agx-insights {
+	background: var(--agx-white);
+}
+
+.agx-insights__grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 0.75fr);
+	gap: clamp(1.5rem, 1rem + 3vw, 3rem);
+	align-items: start;
+}
+
+@media (max-width: 1023px) {
+	.agx-insights__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.agx-insights__head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--agx-space-4);
+	margin-bottom: var(--agx-space-5);
+}
+
+.agx-insights__head h2 {
+	margin: 0;
+	font-size: var(--agx-fs-h3);
+}
+
+.agx-insights__all {
+	font-size: var(--agx-fs-sm);
+	font-weight: var(--agx-weight-semibold);
+	color: var(--agx-forest);
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.agx-insights__all:hover {
+	color: var(--agx-green-ink);
+}
+
+/* Horizontal teaser: image left, text right. */
+.agx-teaser {
+	display: grid;
+	grid-template-columns: 200px minmax(0, 1fr);
+	gap: var(--agx-space-5);
+	align-items: start;
+}
+
+@media (max-width: 480px) {
+	.agx-teaser {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.agx-teaser__media {
+	aspect-ratio: 4 / 3;
+	overflow: hidden;
+	border-radius: var(--agx-radius-md);
+	background: var(--agx-sage-soft);
+}
+
+.agx-teaser__media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.agx-teaser__title {
+	margin: 0 0 var(--agx-space-2);
+	font-size: var(--agx-fs-h4);
+	line-height: var(--agx-lh-snug);
+}
+
+.agx-teaser__title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.agx-teaser__title a:hover {
+	color: var(--agx-forest);
+}
+
+.agx-teaser__excerpt {
+	margin: var(--agx-space-2) 0 0;
+	font-size: var(--agx-fs-sm);
+	color: var(--agx-text-muted);
+}
+
+/* Vertical divider between the three columns on wide screens. */
+.agx-insights__col--divided {
+	padding-left: clamp(1.5rem, 1rem + 3vw, 3rem);
+	border-left: 1px solid var(--agx-border);
+}
+
+@media (max-width: 1023px) {
+	.agx-insights__col--divided {
+		padding-left: 0;
+		padding-top: var(--agx-space-6);
+		border-left: 0;
+		border-top: 1px solid var(--agx-border);
+	}
+}
+
+.agx-about-mini h2 {
+	margin: 0 0 var(--agx-space-4);
+	font-size: var(--agx-fs-h3);
+}
+
+.agx-about-mini p {
+	font-size: var(--agx-fs-sm);
+	color: var(--agx-text-muted);
+	margin-bottom: var(--agx-space-4);
+}
+
+.agx-about-mini__link {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--agx-space-2);
+	font-size: var(--agx-fs-sm);
+	font-weight: var(--agx-weight-semibold);
+	color: var(--agx-forest);
+	text-decoration: none;
+}
+
+.agx-about-mini__logo {
+	margin-top: var(--agx-space-5);
+}
+
+.agx-about-mini__logo img {
+	max-width: 220px;
+	height: auto;
+}
+
+/* ==========================================================================
+   EDITABLE HOMEPAGE COMPOSITION
+   --------------------------------------------------------------------------
+   The Home page body is Gutenberg content rendered inside .agx-prose--wide
+   (defined in components.css, because About also uses the wide measure).
+   These classes support the approved homepage sections and the dynamic
+   selected-projects shortcode.
+   ========================================================================== */
+
+.agx-home-intro {
+	max-width: 70rem;
+}
+
+/* Top-level Home sections need explicit rhythm; the global first-child reset
+   removes the prose heading margin that previously supplied it. */
+.agx-home-section {
+	margin-top: var(--agx-space-9);
+}
+
+.agx-home-intro__lede {
+	max-width: 68ch;
+	font-size: var(--agx-fs-lg);
+	color: var(--agx-text-muted);
+}
+
+.agx-home-section > p,
+.agx-home-intro > p,
+.agx-network-highlight > p {
+	max-width: 68ch;
+}
+
+/* ---- Six focus-area tiles --------------------------------------------- */
+
+.wp-block-group.agx-focus-grid > .wp-block-group__inner-container {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--agx-space-4);
+}
+
+.wp-block-group.agx-focus-tile {
+	display: flex;
+	flex-direction: column;
+	padding: var(--agx-space-5);
+	background: var(--agx-white);
+	border: 1px solid var(--agx-border);
+	border-radius: var(--agx-radius-md);
+	transition: border-color var(--agx-dur) var(--agx-ease),
+		box-shadow var(--agx-dur) var(--agx-ease),
+		transform var(--agx-dur) var(--agx-ease);
+}
+
+.wp-block-group.agx-focus-tile:hover,
+.wp-block-group.agx-focus-tile:focus-within {
+	border-color: var(--agx-sage);
+	box-shadow: var(--agx-shadow-sm);
+	transform: translateY(-3px);
+}
+
+.wp-block-group.agx-focus-tile > .wp-block-group__inner-container {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	justify-content: flex-start;
+}
+
+.agx-focus-tile h3:first-child {
+	margin-top: 0;
+}
+
+.agx-focus-tile h3 {
+	margin-bottom: var(--agx-space-3);
+	font-size: var(--agx-fs-h4);
+	line-height: var(--agx-lh-snug);
+}
+
+.agx-focus-tile h3 a {
+	color: var(--agx-ink);
+	text-decoration: none;
+}
+
+.agx-focus-tile h3 a:hover {
+	color: var(--agx-forest);
+}
+
+.agx-focus-tile__text {
+	margin-bottom: var(--agx-space-4);
+	font-size: var(--agx-fs-sm);
+	color: var(--agx-text-muted);
+	line-height: var(--agx-lh-snug);
+}
+
+.agx-focus-tile__link {
+	margin: auto 0 0;
+	padding-top: var(--agx-space-3);
+	font-size: var(--agx-fs-sm);
+	font-weight: var(--agx-weight-semibold);
+}
+
+.agx-focus-tile__link a {
+	color: var(--agx-forest);
+	text-decoration: none;
+}
+
+.agx-focus-tile__link a:hover {
+	color: var(--agx-green-ink);
+}
+
+@media (max-width: 900px) {
+	.wp-block-group.agx-focus-grid > .wp-block-group__inner-container {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 620px) {
+	.wp-block-group.agx-focus-grid > .wp-block-group__inner-container {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* ---- Farmer-network highlight ----------------------------------------- */
+
+.wp-block-group.agx-network-highlight {
+	margin-top: var(--agx-space-9);
+	padding: clamp(1.75rem, 1.2rem + 3vw, 3.5rem);
+	background: var(--agx-sage-soft);
+	border: 1px solid var(--agx-border);
+	border-radius: var(--agx-radius-lg);
+}
+
+.agx-network-highlight h2 {
+	max-width: 30ch;
+}
+
+.agx-network-highlight p {
+	max-width: 68ch;
+}
+
+/* ---- Five-metric impact row ------------------------------------------- */
+
+.wp-block-group.agx-metrics--five > .wp-block-group__inner-container {
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.agx-metric__note {
+	display: block;
+	margin-top: var(--agx-space-1);
+	font-size: var(--agx-fs-xs);
+	color: var(--agx-text-muted);
+}
+
+@media (max-width: 1279px) {
+	.wp-block-group.agx-metrics--five > .wp-block-group__inner-container {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 900px) {
+	.wp-block-group.agx-metrics--five > .wp-block-group__inner-container {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 620px) {
+	.wp-block-group.agx-metrics--five > .wp-block-group__inner-container {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* ---- Dynamic selected projects ---------------------------------------- */
+
+.agx-home-projects {
+	margin-top: var(--agx-space-10);
+	margin-bottom: var(--agx-space-9);
+}
+
+.agx-home-projects__head {
+	max-width: 52rem;
+	margin-bottom: var(--agx-space-6);
+}
+
+.agx-home-projects h2 {
+	margin-bottom: var(--agx-space-3);
+}
+
+.agx-home-projects__intro {
+	font-size: var(--agx-fs-lg);
+	color: var(--agx-text-muted);
+}
+
+.agx-project-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--agx-grid-gap);
+}
+
+.agx-project-card .agx-pill {
+	align-self: flex-start;
+	margin: 0;
+}
+
+@media (max-width: 900px) {
+	.agx-project-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 620px) {
+	.agx-project-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

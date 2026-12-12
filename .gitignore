@@ -1,0 +1,79 @@
+# ---------------------------------------------------------------------------
+# Agrinexus local WordPress repository
+# ---------------------------------------------------------------------------
+# This repository tracks the custom theme and the custom site plugin only.
+# WordPress core, uploads, credentials, databases, LocalWP configuration and
+# generated backups stay on the local machine.
+# ---------------------------------------------------------------------------
+
+# LocalWP and machine-specific data
+/conf/
+/logs/
+/app/sql/
+/backups/
+/archive/
+/source-assets/
+.vscode/
+*.code-workspace
+
+# WordPress core
+/app/public/wp-admin/
+/app/public/wp-includes/
+/app/public/wp-*.php
+/app/public/index.php
+/app/public/license.txt
+/app/public/readme.html
+/app/public/xmlrpc.php
+/app/public/.htaccess
+/app/public/wp-config.php
+/app/public/wp-config-sample.php
+
+# Runtime content: ignore everything, then re-include only custom code.
+/app/public/wp-content/*
+!/app/public/wp-content/themes/
+/app/public/wp-content/themes/*
+!/app/public/wp-content/themes/agrinexus/
+!/app/public/wp-content/themes/agrinexus/**
+!/app/public/wp-content/plugins/
+/app/public/wp-content/plugins/*
+!/app/public/wp-content/plugins/agrinexus-core/
+!/app/public/wp-content/plugins/agrinexus-core/**
+
+# Generated evidence: keep the Markdown documentation, not the screenshots.
+/app/public/wp-content/themes/agrinexus/docs/implementation/screenshots/
+
+# Secrets and environment files
+.env
+.env.*
+*.local
+auth.json
+.htpasswd
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Databases, dumps, logs and archives
+*.sql
+*.sql.gz
+*.log
+*.bak
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+# Editor and OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+
+# LocalWP shell environment
+*.envrc
+/app/public/local-*
+
+# Client export artifacts (theme/content packages)
+/dist/

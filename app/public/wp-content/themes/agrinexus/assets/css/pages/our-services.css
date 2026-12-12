@@ -1,0 +1,200 @@
+/* ==========================================================================
+   OUR SERVICES — page-specific composition
+   Loaded only on Our Services. Shared tokens, type, buttons, cards and step
+   list remain in style.css, base.css and components.css.
+   ========================================================================== */
+
+.agx-services-media {
+	margin: 0 0 var(--agx-space-9);
+}
+
+.agx-services-media img {
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+	border-radius: var(--agx-radius-lg);
+}
+
+/* ---- Eight-category overview ------------------------------------------ */
+
+.wp-block-group.agx-services-index > .wp-block-group__inner-container {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--agx-space-4);
+	margin-top: var(--agx-space-6);
+}
+
+.wp-block-group.agx-services-index__item {
+	padding: var(--agx-space-5);
+	background: var(--agx-white);
+	border: 1px solid var(--agx-border);
+	border-radius: var(--agx-radius-md);
+	transition: border-color var(--agx-dur) var(--agx-ease),
+		box-shadow var(--agx-dur) var(--agx-ease),
+		transform var(--agx-dur) var(--agx-ease);
+}
+
+.wp-block-group.agx-services-index__item:hover,
+.wp-block-group.agx-services-index__item:focus-within {
+	border-color: var(--agx-sage);
+	box-shadow: var(--agx-shadow-sm);
+	transform: translateY(-3px);
+}
+
+.agx-services-index__item h3 {
+	margin: 0 0 var(--agx-space-2);
+	font-size: var(--agx-fs-h4);
+	line-height: var(--agx-lh-snug);
+}
+
+.agx-services-index__item h3 a {
+	color: var(--agx-ink);
+	text-decoration: none;
+}
+
+.agx-services-index__item h3 a:hover {
+	color: var(--agx-forest);
+}
+
+.agx-services-index__item p {
+	margin: 0;
+	font-size: var(--agx-fs-sm);
+	color: var(--agx-text-muted);
+	line-height: var(--agx-lh-snug);
+}
+
+/* Optional Media Library image added before the card heading. */
+.agx-service-image {
+	margin: 0 0 var(--agx-space-4);
+	overflow: hidden;
+	border-radius: var(--agx-radius-sm);
+	aspect-ratio: 16 / 9;
+}
+
+.agx-service-image__img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.agx-services-extra-nav {
+	margin-top: var(--agx-space-4);
+	font-size: var(--agx-fs-sm);
+}
+
+.agx-services-extra-nav a {
+	font-weight: var(--agx-weight-semibold);
+}
+
+/* ---- Detailed service categories -------------------------------------- */
+
+.wp-block-group.agx-service-detail {
+	margin-top: var(--agx-space-9);
+	padding-top: var(--agx-space-7);
+	border-top: 1px solid var(--agx-border);
+}
+
+.wp-block-group.agx-service-detail > .wp-block-group__inner-container {
+	display: grid;
+	grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+	gap: clamp(1.5rem, 1rem + 3vw, 3.5rem);
+	align-items: start;
+}
+
+.agx-service-detail__intro h2 {
+	margin-bottom: var(--agx-space-3);
+}
+
+.agx-service__strapline {
+	margin: 0;
+	font-size: var(--agx-fs-lg);
+	font-weight: var(--agx-weight-semibold);
+	color: var(--agx-green-ink);
+}
+
+.agx-service-detail__list h3 {
+	margin-top: 0;
+	font-family: var(--agx-font-body);
+	font-size: var(--agx-fs-xs);
+	font-weight: var(--agx-weight-bold);
+	letter-spacing: var(--agx-tracking-wider);
+	text-transform: uppercase;
+	color: var(--agx-text-muted);
+}
+
+.agx-service-detail__list ul {
+	margin-bottom: 0;
+}
+
+/* ---- Farmer advisory and online learning ------------------------------- */
+
+.wp-block-group.agx-advisory {
+	margin-top: var(--agx-space-9);
+	padding: clamp(1.5rem, 1rem + 2.5vw, 3rem);
+	background: var(--agx-white);
+	border: 1px solid var(--agx-border);
+	border-radius: var(--agx-radius-lg);
+}
+
+.wp-block-group.agx-advisory-grid > .wp-block-group__inner-container {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--agx-space-8);
+	margin-top: var(--agx-space-5);
+}
+
+.wp-block-group.agx-advisory-card {
+	padding-top: var(--agx-space-4);
+	border-top: 2px solid var(--agx-lime);
+}
+
+.agx-advisory-card h3 {
+	margin-top: 0;
+	margin-bottom: var(--agx-space-3);
+	font-size: var(--agx-fs-h4);
+}
+
+.agx-advisory-card ul {
+	margin-bottom: 0;
+}
+
+/* ---- Consultation section ---------------------------------------------- */
+
+.wp-block-group.agx-consultation {
+	margin-top: var(--agx-space-9);
+	padding: clamp(1.75rem, 1.2rem + 3vw, 3.5rem);
+	background: var(--agx-sage-soft);
+	border: 1px solid var(--agx-border);
+	border-radius: var(--agx-radius-lg);
+}
+
+.agx-consultation h2 {
+	margin-bottom: var(--agx-space-3);
+}
+
+.agx-consultation > p {
+	max-width: 70ch;
+}
+
+/* ---- Responsive -------------------------------------------------------- */
+
+@media (max-width: 900px) {
+	.wp-block-group.agx-services-index > .wp-block-group__inner-container {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.wp-block-group.agx-service-detail > .wp-block-group__inner-container {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.wp-block-group.agx-advisory-grid > .wp-block-group__inner-container {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 620px) {
+	.wp-block-group.agx-services-index > .wp-block-group__inner-container {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
